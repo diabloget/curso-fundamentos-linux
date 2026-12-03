@@ -1,8 +1,8 @@
+/* Clase 4 - Sistema visual de Fundamentos de Linux.
+   Mismos colores, margenes y adornos reducidos que las clases anteriores. */
 @font-face {
-  font-family: 'Jersey10';
-  src: url('/fonts/Jersey10-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+  font-family: "Jersey10";
+  src: url("/fonts/Jersey10-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -17,844 +17,346 @@
   --muted: #b6bcc7;
 }
 
-.slidev-layout {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, system-ui, sans-serif;
+/* Mantener el mismo fondo en presentacion y PDF. */
+html, body, .slidev-slide-content, .slidev-layout {
+  background-color: var(--bg) !important;
 }
-
-/* ─────────────────────────────────────────────────────────────
- *   SLIDE 1 · PORTADA
- * ───────────────────────────────────────────────────────────── */
-
-.deck-frame {
-  position: relative;
-  height: 100%;
-  padding: 30px 50px 44px 50px;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
+.slidev-layout {
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--text);
+  background: var(--bg) !important;
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+.slidev-layout *, .slidev-layout *::before, .slidev-layout *::after {
   box-sizing: border-box;
 }
+@media print {
+  html, body, .slidev-slide-content, .slidev-layout, .slidev-layout * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 
+/* Portada */
+.deck-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 30px 50px 38px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 .red-title-bar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  height: 46px;
+  flex: none;
+  padding: 5px 18px 5px 10px;
   background: var(--red);
-  color: white;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 6px 18px 6px 10px;
   border-radius: 4px 4px 0 0;
+  color: white;
   font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
 }
-
-.title-bar-icon {
-  height: 34px;
-  width: auto;
-}
-
+.title-bar-icon { width: auto; max-width: 40px; height: 34px; object-fit: contain; }
 .course-tag {
   position: absolute;
   right: 64px;
-  top: 34px;
+  top: 30px;
   height: 46px;
   display: flex;
   align-items: center;
-  color: var(--muted);
+  color: #c5c9d1;
   font-size: 14px;
-  letter-spacing: 0.14em;
+  font-weight: 400;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-
 .hero-row {
-  margin-top: 20px;
+  margin-top: 24px;
   flex: 1;
+  min-height: 0;
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 0;
 }
-
-.hero-main {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
+.hero-main { width: 100%; max-width: 860px; min-width: 0; }
 .hero-title {
-  font-size: 40px;
-  line-height: 1.08;
+  margin: 0;
+  font-size: 44px;
   font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
 }
-
-.hero-title span {
-  color: var(--red);
-}
-
+.hero-title span, .slide-title span, .closing-title span { color: var(--red); }
 .subtitle {
-  margin-top: 12px;
+  margin: 14px 0 0;
+  max-width: 780px;
   color: var(--muted);
   font-size: 17px;
-  max-width: 520px;
+  line-height: 1.38;
 }
-
 .agenda {
-  margin-top: 22px;
+  margin-top: 26px;
+  max-width: 830px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px 14px;
-  max-width: 540px;
+  gap: 10px 14px;
 }
-
 .agenda-item {
+  min-height: 58px;
+  padding: 11px 13px;
   border-left: 5px solid var(--red);
-  background: rgba(255,255,255,0.045);
-  padding: 9px 13px;
-  font-size: 13.5px;
+  background: rgba(255,255,255,.045);
   color: var(--text);
+  font-size: 14px;
+  line-height: 1.35;
 }
-
-.hero-visual {
-  flex: 0 0 240px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.brand-logo {
-  width: 78px;
-  height: auto;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
-}
-
-/* Tarjeta de perfil del docente, reemplaza el panel decorativo anterior */
-.profile-card {
-  position: relative;
-  width: 100%;
-  background: rgba(255,255,255,0.045);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: -16px 16px 0 var(--red-dark);
-}
-
-.profile-photo {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-}
-
-.profile-name {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1.25;
-}
-
-.profile-role {
-  margin-top: 6px;
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-.profile-institution {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--text);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.profile-contact {
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  width: 100%;
-}
-
-.profile-contact-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.contact-icon {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
 .corner-cut {
   position: absolute;
-  right: 0;
   bottom: 0;
-  width: 360px;
-  height: 110px;
+  right: 0;
+  width: 195px;
+  height: 30px;
   background: var(--red);
-  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0% 100%);
-  z-index: -1;
+  clip-path: polygon(30% 0,100% 0,100% 100%,0 100%);
+  pointer-events: none;
 }
-
 .footer-line {
   position: absolute;
-  left: 44px;
-  right: 44px;
-  bottom: 32px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--red), transparent);
-  z-index: -1;
+  left: 50px;
+  right: 50px;
+  bottom: 10px;
+  height: 3px;
+  background: linear-gradient(90deg,var(--red),transparent);
+  pointer-events: none;
 }
 
-/* ─────────────────────────────────────────────────────────────
- *   BASE PARA DIAPOSITIVAS DE CONTENIDO
- * ───────────────────────────────────────────────────────────── */
-
+/* Contenido de diapositivas */
 .content-slide {
   position: relative;
+  width: 100%;
   height: 100%;
-  padding: 28px 56px 34px 56px;
-  overflow: visible;
-  box-sizing: border-box;
+  padding: 28px 56px 36px;
+  overflow: hidden;
 }
-
 .kicker {
   display: inline-block;
+  margin-bottom: 6px;
   color: var(--red);
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 13px;
-  margin-bottom: 4px;
+  letter-spacing: .15em;
 }
-
 .slide-title {
-  font-size: 32px;
+  max-width: 870px;
+  margin: 0;
+  font-size: 35px;
   font-weight: 900;
-  line-height: 1.08;
-  max-width: 780px;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
 }
-
-.slide-title span {
-  color: var(--red);
-}
-
-.slide-sub {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 640px;
-}
-
-.mini-note {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 12.5px;
-  max-width: 620px;
-}
-
-.mini-note strong {
-  color: var(--text);
-}
-
 .mini-corner {
   position: absolute;
-  right: 0;
   bottom: 0;
-  width: 150px;
-  height: 50px;
+  right: 0;
+  width: 105px;
+  height: 28px;
   background: var(--red);
-  opacity: 0.9;
-  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0% 100%);
-  z-index: -1;
+  opacity: .9;
+  clip-path: polygon(35% 0,100% 0,100% 100%,0 100%);
+  pointer-events: none;
 }
-
 .mini-footer {
   position: absolute;
   left: 56px;
   right: 56px;
-  bottom: 18px;
+  bottom: 10px;
   height: 3px;
-  background: linear-gradient(90deg, var(--red), transparent);
-  z-index: -1;
+  background: linear-gradient(90deg,var(--red),transparent);
+  pointer-events: none;
 }
-
-/* ─────────────────────────────────────────────────────────────
- *   PREGUNTAS EN PANTALLA COMPLETA
- * ───────────────────────────────────────────────────────────── */
-
-.question-slide {
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 0 64px;
-}
-
-.question-tag {
-  color: var(--red);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.question-text {
-  font-size: 44px;
-  font-weight: 900;
-  line-height: 1.15;
-  max-width: 880px;
-}
-
-.question-text .hl {
-  color: var(--red);
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   GRID DE LOGOS (distribuciones, hardware, etc.)
- * ───────────────────────────────────────────────────────────── */
-
-.logo-grid {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 1fr));
-  gap: 13px;
-  max-width: 820px;
-}
-
-.logo-chip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(255,255,255,0.045);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--red);
-  padding: 12px 14px;
-}
-
-.logo-icon {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-.logo-chip span {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   LISTA DE TEMAS CORTOS (sin oraciones completas)
- * ───────────────────────────────────────────────────────────── */
-
-.topic-list {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  max-width: 600px;
-}
-
-.topic-item {
-  border-left: 5px solid var(--red);
-  background: rgba(255,255,255,0.045);
-  padding: 8px 16px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.topic-item .note {
-  display: block;
-  margin-top: 2px;
+.mini-note {
+  max-width: 825px;
+  margin: 19px 0 0;
   color: var(--muted);
-  font-weight: 400;
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.42;
 }
+.mini-note strong { color: var(--text); }
 
-/* ─────────────────────────────────────────────────────────────
- *   DOS COLUMNAS
- * ───────────────────────────────────────────────────────────── */
-
+/* Tarjetas y listas */
 .two-col {
-  margin-top: 22px;
+  margin-top: 20px;
+  max-width: 900px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  max-width: 920px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
 }
-
 .col-card {
-  background: rgba(255,255,255,0.045);
+  min-width: 0;
+  padding: 16px 19px;
+  background: rgba(255,255,255,.045);
   border: 1px solid var(--line);
-  padding: 17px 20px;
 }
-
 .col-card h3 {
+  margin: 0 0 12px;
   color: var(--red);
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
 }
-
-.col-card h3.plain-case {
-  text-transform: none;
-  letter-spacing: 0.01em;
-}
-
+.col-card h3.plain-case { text-transform: none; letter-spacing: 0; }
 .col-card ul {
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 9px;
 }
-
 .col-card li {
-  font-size: 15px;
-  padding-left: 14px;
   position: relative;
+  padding-left: 14px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.38;
+  overflow-wrap: break-word;
 }
-
 .col-card li::before {
-  content: "";
   position: absolute;
+  top: .53em;
   left: 0;
-  top: 8px;
   width: 6px;
   height: 6px;
   background: var(--red);
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   LÍNEA DE TIEMPO
- * ───────────────────────────────────────────────────────────── */
-
-.timeline {
-  margin-top: 26px;
-  position: relative;
-  padding-left: 26px;
-  max-width: 720px;
-}
-
-.timeline::before {
   content: "";
-  position: absolute;
-  left: 6px;
-  top: 4px;
-  bottom: 4px;
-  width: 2px;
-  background: var(--line);
 }
-
-.timeline-item {
-  position: relative;
-  padding-bottom: 18px;
+.col-card li.example-line { color: var(--muted); }
+.topic-list {
+  margin-top: 20px;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -26px;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--red);
-}
-
-.timeline-year {
-  color: var(--red);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-}
-
-.timeline-label {
-  font-size: 16px;
+.topic-item {
+  padding: 10px 15px;
+  border-left: 5px solid var(--red);
+  background: rgba(255,255,255,.045);
+  color: var(--text);
+  font-size: 17px;
   font-weight: 600;
-  margin-top: 2px;
+  line-height: 1.3;
+}
+.topic-item .note {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.7px;
+  font-weight: 400;
+  line-height: 1.38;
 }
 
-/* ─────────────────────────────────────────────────────────────
- *   VENTANA DE TERMINAL ESTILO LINUX/KDE (Konsole)
- *   Usa Jersey10 para el contenido de comandos/salida.
- * ───────────────────────────────────────────────────────────── */
-
+/* Terminal */
 .term-window {
-  margin-top: 16px;
-  max-width: 640px;
-  background: #101214;
+  margin-top: 20px;
+  max-width: 770px;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: #101214;
   overflow: hidden;
-  box-shadow: -14px 14px 0 var(--red-dark);
+  box-shadow: -12px 12px 0 var(--red-dark);
 }
-
 .term-header {
+  padding: 7px 11px 7px 14px;
+  background: #2b2e34;
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 10px 7px 14px;
-  background: #2b2e34;
-  border-bottom: 1px solid var(--line);
 }
-
 .term-title {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
   color: var(--muted);
+  font-family: 'JetBrains Mono',monospace;
+  font-size: 11.5px;
 }
-
-.term-controls {
-  display: flex;
-  gap: 6px;
-}
-
+.term-controls { display: flex; gap: 6px; }
 .term-btn {
   width: 20px;
   height: 20px;
-  border-radius: 3px;
-  background: rgba(255,255,255,0.07);
   display: grid;
   place-items: center;
+  border-radius: 3px;
+  background: rgba(255,255,255,.07);
+  color: var(--muted);
   font-size: 12px;
   line-height: 1;
-  color: var(--muted);
 }
-
-.term-btn.close {
-  background: rgba(229,9,37,0.22);
-  color: #ff9c9c;
-}
-
+.term-btn.close { background: rgba(229,9,37,.22); color: #ff9c9c; }
 .term-body {
-  padding: 14px 18px;
-  font-family: 'Jersey10', "JetBrains Mono", monospace;
+  padding: 13px 18px 15px;
+  color: var(--text);
+  font-family: 'Jersey10','JetBrains Mono',monospace;
   font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.55;
+}
+.term-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-prompt { color: #27c93f; }
+.term-cmd { color: var(--text); }
+.term-flag { color: var(--red); }
+.term-out { color: var(--muted); }
+.term-explain {
+  margin: 0 0 2px 25px;
+  color: #9ca6b3;
+  font-family: Inter,system-ui,sans-serif;
+  font-size: 11.5px;
+  line-height: 1.34;
 }
 
-.term-line {
-  white-space: pre;
-}
-
-.term-prompt {
-  color: #27c93f;
-}
-
-.term-cmd {
-  color: var(--text);
-}
-
-.term-flag {
-  color: var(--red);
-}
-
-.term-out {
-  color: var(--muted);
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   VENTANA ESTILO WINDOWS (PowerShell)
- *   Usa Jersey10 para el contenido de comandos/salida.
- * ───────────────────────────────────────────────────────────── */
-
-.win-window {
-  margin-top: 18px;
-  max-width: 680px;
-  background: #012456;
-  border: 1px solid #1b3f7a;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: -14px 14px 0 rgba(0,0,0,0.35);
-}
-
-.win-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0 6px 12px;
-  background: #0c1f45;
-  border-bottom: 1px solid #1b3f7a;
-}
-
-.win-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #dfe6f5;
-  font-family: Inter, sans-serif;
-}
-
-.win-icon {
-  width: 13px;
-  height: 13px;
-  background: #4cc2ff;
-  border-radius: 2px;
+/* Codigo en linea */
+.code-pill,.cmd-pill {
   display: inline-block;
+  padding: .08em .36em;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: .35em;
+  background: #101214;
+  font-family: 'Jersey10','JetBrains Mono',monospace;
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
 }
+.code-pill { color: var(--text); }
+.cmd-pill { color: #27c93f; }
+.slide-title .code-pill,.slide-title .cmd-pill { font-size: .85em; vertical-align: .03em; }
+.agenda-item .cmd-pill,.topic-item .code-pill,.col-card .code-pill,.col-card .cmd-pill,
+.mini-note .code-pill { font-size: .96em; }
 
-.win-controls {
-  display: flex;
-}
-
-.win-btn {
-  width: 40px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  color: #dfe6f5;
-}
-
-.win-btn.close {
-  background: #e81123;
-  color: #ffffff;
-}
-
-.win-body {
-  padding: 14px 18px;
-  font-family: 'Jersey10', "JetBrains Mono", monospace;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #f5f5f5;
-}
-
-.win-prompt {
-  color: #4cc2ff;
-}
-
-.win-out {
-  color: #c9d6ee;
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   TARJETAS DE COMPARACIÓN (BSD vs Linux, Hyper-V vs VirtualBox)
- * ───────────────────────────────────────────────────────────── */
-
-.compare-grid {
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  max-width: 920px;
-}
-
-.compare-card {
-  background: rgba(255,255,255,0.045);
-  border: 1px solid var(--line);
-  padding: 16px 18px;
-  position: relative;
-}
-
-.compare-card.highlight {
-  border-color: var(--red);
-  background: rgba(229,9,37,0.08);
-}
-
-.compare-card h3 {
-  font-size: 18px;
-  font-weight: 800;
-  margin-bottom: 3px;
-}
-
-.compare-card .tag {
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.compare-card ul {
-  margin-top: 10px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.compare-card li {
-  font-size: 13px;
-  color: var(--muted);
-  padding-left: 14px;
-  position: relative;
-}
-
-.compare-card li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  background: var(--red);
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   NOTA ACLARATORIA (para mitos / correcciones / spoilers)
- * ───────────────────────────────────────────────────────────── */
-
-.callout {
-  margin-top: 12px;
-  max-width: 660px;
-  border-left: 4px solid var(--red);
-  background: rgba(229,9,37,0.08);
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.callout strong {
-  color: var(--text);
-}
-
-.callout code {
-  background: rgba(255,255,255,0.08);
-  padding: 1px 6px;
-  border-radius: 3px;
-  color: var(--text);
-  font-family: 'Jersey10', "JetBrains Mono", monospace;
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   DIAPOSITIVA FINAL "¿PREGUNTAS?"
- * ───────────────────────────────────────────────────────────── */
-
+/* Cierre: sin lineas ni figuras rojas. */
 .closing-slide {
   position: relative;
-  height: 100%;
   display: flex;
+  width: 100%;
+  height: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  overflow: hidden;
 }
-
 .closing-title {
-  font-size: 64px;
+  margin: 0;
+  font-size: 66px;
   font-weight: 900;
+  line-height: 1.1;
 }
-
-.closing-title span {
-  color: var(--red);
-}
-
-.closing-sub {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 19px;
-}
-
-/* ─────────────────────────────────────────────────────────────
- *   CÓDIGO EN LÍNEA, COMANDOS Y ANIMACIÓN ENTER
- * ───────────────────────────────────────────────────────────── */
-
-.code-pill,
-.cmd-pill {
-  display: inline-block;
-  background: #101214;
-  border: 1px solid rgba(255,255,255,0.10);
-  padding: 0.08em 0.38em;
-  border-radius: 0.35em;
-  font-family: 'Jersey10', "JetBrains Mono", monospace;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.code-pill {
-  color: var(--text);
-}
-
-.cmd-pill {
-  color: #27c93f;
-}
-
-.slide-title .code-pill,
-.slide-title .cmd-pill {
-  font-size: 0.86em;
-  vertical-align: 0.03em;
-}
-
-.agenda-item .cmd-pill,
-.topic-item .code-pill,
-.slide-sub .code-pill,
-.callout code,
-.col-card .code-pill,
-.col-card .cmd-pill {
-  font-size: 0.96em;
-}
-
-.example-line {
-  margin-left: 1.35rem;
-  color: var(--muted);
-}
-
-.example-line::before {
-  opacity: 0.55;
-}
-
-.topic-item code,
-.topic-item .code-pill {
-  font-weight: 500;
-}
-
-.term-body.pwd-demo {
-  position: relative;
-  min-height: 122px;
-}
-
-.enter-key {
-  display: inline-block;
-  margin: 14px 0 10px 26px;
-  padding: 9px 18px;
-  border-radius: 10px;
-  background: #e5e7eb;
-  color: #111827;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 7px 0 #9ca3af;
-  animation: pressEnter 0.65s ease-in-out both;
-}
-
-@keyframes pressEnter {
-  0% {
-    transform: translateY(0);
-    box-shadow: 0 7px 0 #9ca3af;
-  }
-  45% {
-    transform: translateY(6px);
-    box-shadow: 0 1px 0 #9ca3af;
-  }
-  100% {
-    transform: translateY(0);
-    box-shadow: 0 7px 0 #9ca3af;
-  }
-}
+.closing-sub { margin-top: 14px; color: var(--muted); font-size: 19px; }
+.closing-slide .mini-corner,.closing-slide .mini-footer,.closing-slide .corner-cut,.closing-slide .footer-line { display: none !important; }
