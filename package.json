@@ -1,20 +1,16 @@
 {
-  "name": "fundamentos-linux-clase-5",
-  "type": "module",
+  "name": "fundamentos-linux-clase-6",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export --dark",
-    "export:png": "slidev export --format png --dark",
-    "check:assets": "node scripts/check-assets.mjs"
+    "export": "slidev export --dark"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",
     "@slidev/theme-default": "0.25.0",
-    "vue": "^3.5.39"
-  },
-  "devDependencies": {
-    "playwright-chromium": "1.61.1"
+    "playwright-chromium": "1.61.1",
+    "vue": "3.5.39"
   }
 }
